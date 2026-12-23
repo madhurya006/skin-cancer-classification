@@ -1,0 +1,31 @@
+{
+  "val_accuracy": 87.8,
+  "per_class": {
+    "benign": {
+      "precision": 88.41,
+      "recall": 87.0,
+      "f1-score": 87.7
+    },
+    "malignant": {
+      "precision": 87.2,
+      "recall": 88.6,
+      "f1-score": 87.9
+    }
+  },
+  "confusion_matrix": [
+    [
+      435,
+      65
+    ],
+    [
+      57,
+      443
+    ]
+  ],
+  "val_images": 1000,
+  "class_names": [
+    "benign",
+    "malignant"
+  ],
+  "roc_auc": 0.9479
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Training graphs</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #eef1f5; color: #1f2a37; }
+    nav { display: flex; gap: 24px; align-items: center; padding: 14px 24px; background: #222; }
+    nav a { color: #ddd; text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: #fff; }
+    nav strong { color: #fff; margin-right: auto; }
+    main { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; max-width: 1200px; margin: 32px auto; padding: 0 24px; }
+    figure { margin: 0; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+    figcaption { margin-bottom: 12px; font-size: 18px; font-weight: 600; }
+    img { width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>SKIN CANCER CLASSIFICATION</strong>
+    <a href="userlog.html">Home</a>
+    <a href="graph.html" aria-current="page">Graph</a>
+    <a href="/logout">Logout</a>
+  </nav>
+  <main>
+    {% for title, image in graphs %}
+    <figure>
+      <figcaption>{{ title }}</figcaption>
+      <img src="{{ image }}" alt="{{ title }}">
+    </figure>
+    {% endfor %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Model metrics{% endblock %}
+{% block content %}
+<h1>Model metrics</h1>
+<p class="muted">ResNet-50 (ImageNet weights) with a new classification head, input 150×150.
+   <code>train.py</code> trains the head on a frozen backbone with data augmentation, then fine-tunes the last ResNet stage.</p>
+
+{% if stats %}
+<div class="stats">
+  <div class="stat card"><span class="num">{{ stats.val_accuracy }}%</span><span>Validation accuracy</span></div>
+  {% if stats.roc_auc %}<div class="stat card"><span class="num">{{ stats.roc_auc }}</span><span>ROC AUC</span></div>{% endif %}
+  {% for name, m in stats.per_class.items() %}
+  <div class="stat card"><span class="num">{{ m.recall }}%</span><span>{{ name }} recall</span></div>
+  {% endfor %}
+  <div class="stat card"><span class="num">{{ stats.val_images }}</span><span>Validation images</span></div>
+</div>
+{% else %}
+<div class="alert alert-info">Run <code>python scripts/evaluate.py --val-dir data/val</code> to
+  compute precision, recall and a confusion matrix for the current model.</div>
+{% endif %}
+
+<div class="views">
+  <figure class="card"><img src="{{ url_for('static', filename='metrics/accuracy_plot.png') }}" alt=""><figcaption>Accuracy per epoch</figcaption></figure>
+  <figure class="card"><img src="{{ url_for('static', filename='metrics/loss_plot.png') }}" alt=""><figcaption>Loss per epoch</figcaption></figure>
+  {% if stats %}
+  <figure class="card"><img src="{{ url_for('static', filename='metrics/confusion_matrix.png') }}" alt=""><figcaption>Confusion matrix</figcaption></figure>
+  {% endif %}
+</div>
+{% endblock %}

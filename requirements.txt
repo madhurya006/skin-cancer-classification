@@ -1,0 +1,12 @@
+flask>=3.0
+python-dotenv>=1.0
+requests>=2.31
+numpy>=1.26
+pillow>=10.0
+opencv-python>=4.9
+tensorflow>=2.15
+waitress>=3.0
+# training / evaluation only
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13

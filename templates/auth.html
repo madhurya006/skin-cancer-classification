@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Benign or malignant?<br><span class="accent">A second look in seconds.</span></h1>
+    <p>Upload a dermoscopic image of a skin lesion. A ResNet-50 transfer-learning model trained on
+       about 9,600 labelled images classifies it as <em>benign</em> or <em>malignant</em>
+       and shows the OpenCV preprocessing views behind the analysis.</p>
+    <ul class="pills">
+      <li>ResNet-50 transfer learning</li><li>Data augmentation</li>
+      <li>OpenCV preprocessing</li><li>Flask</li><li>Telegram alerts</li>
+    </ul>
+  </div>
+
+  <div class="card auth-card">
+    <div class="tabs">
+      <button class="tab active" data-target="login-form">Sign in</button>
+      <button class="tab" data-target="register-form">Create account</button>
+    </div>
+
+    <form id="login-form" class="form active" method="post" action="{{ url_for('login') }}">
+      <label>Username<input name="username" required autocomplete="username"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+
+    <form id="register-form" class="form" method="post" action="{{ url_for('register') }}">
+      <label>Username<input name="username" required autocomplete="username"></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Mobile <span class="muted">(optional)</span><input name="mobile" type="tel"></label>
+      <label>Password<input name="password" type="password" minlength="6" required autocomplete="new-password"></label>
+      <button class="btn btn-primary" type="submit">Create account</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab, .form').forEach(el => el.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.target).classList.add('active');
+  }));
+</script>
+{% endblock %}

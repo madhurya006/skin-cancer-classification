@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block content %}
+<div class="result-head card">
+  <img class="result-img" src="{{ original }}" alt="Uploaded lesion">
+  <div class="result-body">
+    <p class="muted small">Model prediction</p>
+    <h1 class="verdict verdict-{{ result.label }}">{{ result.label|capitalize }}</h1>
+    <p>Confidence <strong>{{ '%.1f' % result.confidence }}%</strong></p>
+    {% for name, p in result.probabilities.items() %}
+      <div class="bar-row">
+        <span>{{ name }}</span>
+        <div class="bar"><div class="fill fill-{{ name }}" style="width: {{ p }}%"></div></div>
+        <span class="num">{{ '%.1f' % p }}%</span>
+      </div>
+    {% endfor %}
+    <div class="next-steps">
+      {% if result.label == 'malignant' %}
+        <strong>Suggested next step:</strong> the model flagged features it associates with malignant
+        lesions. Please book an appointment with a dermatologist to have the spot examined in person.
+      {% else %}
+        <strong>Suggested next step:</strong> the model did not flag this image, but a model can miss things.
+        Keep an eye on the spot (the ABCDE signs: asymmetry, border, colour, diameter, evolving)
+        and see a dermatologist if it changes.
+      {% endif %}
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('upload') }}">Analyse another image</a>
+  </div>
+</div>
+
+<h2 class="section-title">Preprocessing views (OpenCV)</h2>
+<div class="views">
+  {% for title, src in views.items() %}
+    <figure class="card"><img src="{{ src }}" alt="{{ title }}"><figcaption>{{ title }}</figcaption></figure>
+  {% endfor %}
+</div>
+{% endblock %}

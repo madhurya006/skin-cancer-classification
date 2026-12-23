@@ -1,0 +1,27 @@
+# secrets and local data
+.env
+*.db
+uploads/
+acc.txt
+# written by older versions of the app on every run
+static/images/
+static/gray.jpg
+static/edges.jpg
+static/threshold.jpg
+static/sharpened.jpg
+telegram_chats.txt
+telegram.log
+# large files: model is published as a GitHub Release asset, dataset is not redistributed
+models/*.h5
+models/*.keras
+data/
+train/
+dataset/
+test/
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db

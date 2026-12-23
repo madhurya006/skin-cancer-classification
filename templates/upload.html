@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Analyse{% endblock %}
+{% block content %}
+<div class="grid-2">
+  <div class="card">
+    <h2>Analyse a lesion image</h2>
+    {% if not model_ready %}
+      <div class="alert alert-warning">Model file not found. Put <code>ResNet50_model.h5</code> in
+        <code>models/</code> (see README) and restart the app.</div>
+    {% endif %}
+    <form id="upload-form" method="post" enctype="multipart/form-data">
+      <label class="dropzone" id="dropzone">
+        <input type="file" name="image" id="image" accept="image/*" required hidden>
+        <img id="preview" alt="" hidden>
+        <span id="drop-text">Drag an image here or <u>browse</u><br>
+          <small class="muted">JPG / PNG / WEBP, up to 8 MB</small></span>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Run analysis</button>
+    </form>
+    <p class="muted small">No image to hand? Try the ones in <code>sample_images/</code>.</p>
+  </div>
+
+  <div class="card">
+    <h2>Your recent analyses</h2>
+    {% if history %}
+      <ul class="history">
+      {% for h in history %}
+        <li>
+          <img src="{{ url_for('static', filename='uploads/' ~ h.image) }}" alt="">
+          <div>
+            <span class="badge badge-{{ h.label }}">{{ h.label }}</span>
+            <span class="muted">{{ '%.1f' % h.confidence }}% · {{ h.created_at[:16] }}</span>
+          </div>
+        </li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">Nothing yet. Your first result will show up here.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  const input = document.getElementById('image'), zone = document.getElementById('dropzone');
+  const preview = document.getElementById('preview'), text = document.getElementById('drop-text');
+  function show(file) {
+    if (!file) return;
+    preview.src = URL.createObjectURL(file); preview.hidden = false; text.hidden = true;
+  }
+  input.addEventListener('change', () => show(input.files[0]));
+  ['dragover', 'dragenter'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.add('hover'); }));
+  ['dragleave', 'drop'].forEach(e => zone.addEventListener(e, () => zone.classList.remove('hover')));
+  zone.addEventListener('drop', ev => { ev.preventDefault(); input.files = ev.dataTransfer.files; show(input.files[0]); });
+  document.getElementById('upload-form').addEventListener('submit', () => {
+    const b = document.getElementById('submit-btn'); b.disabled = true; b.textContent = 'Analysing…';
+  });
+</script>
+{% endblock %}
